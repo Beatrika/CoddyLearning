@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" class="pl-lesson1-page pl-lesson2-page" data-lesson-code-slot="2">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 2 · Python · BODMAS, booleans, logic, random · Learn with Coddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./python-lessons.css" />
+    <link rel="stylesheet" href="./python-lesson-1.css" />
+  </head>
+  <body>
+    <div class="pl-lesson1-wrap">
+      <header class="pl-lesson1-topbar">
+        <a class="pl-lesson1-back" href="./python-lessons.html">← All lessons</a>
+        <div class="pl-lesson1-topbar__meta">
+          <p class="pl-dialog__kicker">Lesson 2</p>
+          <div class="pl-lesson1-topbar__titleRow">
+            <h1 class="pl-lesson1-title">Python · rendi i operacioneve, krahasime, logjikë, random</h1>
+            <span class="pl-lesson1-status" id="lesson2StatusBadge" aria-live="polite">0/8 pyetje</span>
+            <button
+              type="button"
+              class="pl-lesson-upload-toggle"
+              id="lessonUploadToggle"
+              aria-expanded="false"
+              aria-controls="lessonUploadPanel"
+            >
+              Upload
+            </button>
+          </div>
+        </div>
+        <div class="pl-dialog__tabs pl-lesson1-tabs" role="tablist">
+          <button type="button" class="pl-dialog__tab is-active" id="tabSlides" role="tab" aria-selected="true">
+            <span class="pl-dialog__tab-icon" aria-hidden="true">📖</span> Slides
+          </button>
+          <button type="button" class="pl-dialog__tab" id="tabTasks" role="tab" aria-selected="false">
+            <span class="pl-dialog__tab-icon" aria-hidden="true">❓</span> Kuiz
+          </button>
+        </div>
+      </header>
+
+      <div
+        class="pl-lesson-upload-panel pl-code-upload"
+        id="lessonUploadPanel"
+        hidden
+        aria-labelledby="lessonCodeUploadTitle"
+      >
+        <div class="pl-code-upload__inner">
+          <h2 class="pl-code-upload__title" id="lessonCodeUploadTitle">Kodi që mësuat sot</h2>
+          <p class="pl-code-upload__lead">
+            Ngjit kodin nga mësimi, ose zgjidh një skedar <code>.py</code> nga kompjuteri. Mund ta ruash në këtë shfletues,
+            ta kopjosh ose ta shkarkosh për t’ia dërguar mësuesit (email, WhatsApp, Classroom — sipas klasës).
+          </p>
+          <label class="pl-visually-hidden" for="lessonCodeUploadTextarea">Kodi Python</label>
+          <textarea
+            id="lessonCodeUploadTextarea"
+            class="pl-code-upload__textarea"
+            rows="14"
+            spellcheck="false"
+            placeholder="# Shembull: ngjit këtu print(&quot;Hello&quot;) ose përdor &quot;Zgjidh skedar .py&quot; më poshtë…"
+          ></textarea>
+          <div class="pl-code-upload__toolbar">
+            <input type="file" id="lessonCodeUploadFile" accept=".py,.txt,text/plain" hidden />
+            <button type="button" class="pl-btn pl-code-upload__btn" id="lessonCodeUploadPickFile">Zgjidh skedar .py</button>
+            <button type="button" class="pl-btn pl-code-upload__btn" id="lessonCodeUploadSave">Ruaj në këtë shfletues</button>
+            <button type="button" class="pl-btn pl-btn--primary pl-code-upload__btn" id="lessonCodeUploadDownload">Shkarko .py</button>
+            <button type="button" class="pl-btn pl-code-upload__btn" id="lessonCodeUploadCopy">Kopjo në clipboard</button>
+            <button type="button" class="pl-btn pl-btn--ghost pl-code-upload__btn" id="lessonCodeUploadClear">Pastro</button>
+          </div>
+          <p class="pl-code-upload__note">
+            Pa server: kodi <strong>nuk ngarkohet automatikisht</strong> te Coddy. Përdor <strong>Shkarko .py</strong> ose
+            <strong>Kopjo</strong>, pastaj dërgoje sipas udhëzimeve të mësuesit.
+          </p>
+          <p class="pl-code-upload__status" id="lessonCodeUploadStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <main class="pl-lesson1-main">
+        <div class="pl-dialog__panel pl-lesson1-panel" id="panelSlides" role="tabpanel">
+          <p class="pl-lesson1-context" id="lessonDialogContext">
+            Slides: teoria · Tasks: <strong>kuiz</strong> me pyetje A–D (pa terminal).
+          </p>
+          <div class="pl-lesson1-stage">
+            <div class="pl-lesson-toolbar">
+              <div class="pl-lesson-toolbar__nav">
+                <button type="button" class="pl-btn pl-btn--ghost" id="deckPrev">← Prev</button>
+                <button type="button" class="pl-btn pl-btn--primary" id="deckNext">Next →</button>
+              </div>
+              <span class="pl-deck__meta pl-deck__meta--big" id="deckMeta">1 / 10</span>
+            </div>
+            <div class="pl-canvas-stage">
+              <div class="pl-deck" id="deckSlides">
+                <article class="pl-slide is-active pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">Fillimi</span>
+                      <h3>Mësimi 2 — BODMAS, booleans, logjikë dhe random</h3>
+                      <p>Do të mësoni dhe praktikoni:</p>
+                      <ul style="margin: 0.5rem 0 0; padding-left: 1.25rem; line-height: 1.55; color: rgba(51, 65, 85, 0.98)">
+                        <li><strong>Kllapa dhe rendi</strong> i operacioneve (para shumëzimit, mbledhja me <code>( )</code>).</li>
+                        <li><strong>Variabla</strong> për pikë në lojë dhe formula me shumëzime e mbledhje.</li>
+                        <li><strong>True / False</strong>, krahasimet <code>==</code> <code>!=</code> <code>&gt;</code> <code>&lt;</code> …</li>
+                        <li>Operatorët logjikë <code>and</code>, <code>or</code>, <code>not</code> me <code>input</code>.</li>
+                        <li><strong><code>random.randint</code></strong> dhe bashkim teksti me <code>str()</code>.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">2.2 · BODMAS</span>
+                      <h3>Prioriteti i operacioneve aritmetike</h3>
+                      <p>
+                        Python përdor rregulla si <strong>BODMAS</strong>: së pari <strong>kllapat</strong>, pastaj shumëzim dhe pjesëtim
+                        para mbledhjes dhe zbritjes. Shembuj nga kurrikula:
+                      </p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> priority.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-number">5</span> <span class="pl-py-op">+</span> <span class="pl-py-number">30</span> <span class="pl-py-op">*</span> <span class="pl-py-number">20</span><span class="pl-py-paren">)</span>   <span class="pl-py-comment"># 605</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">((</span><span class="pl-py-number">5</span> <span class="pl-py-op">+</span> <span class="pl-py-number">30</span><span class="pl-py-paren">)</span> <span class="pl-py-op">*</span> <span class="pl-py-number">20</span><span class="pl-py-paren">)</span>  <span class="pl-py-comment"># 700</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                      <p style="margin-top: 12px">Kllapat <strong>ndryshojnë rendin</strong> — prandaj përdor <code>( )</code> kur do një mbledhje ose zbritje para shumëzimit.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">2.3 · Variabla</span>
+                      <h3>Pikë në lojë — numra në variabla</h3>
+                      <p>
+                        Kristal = <strong>10</strong> pikë, monedhë = <strong>2</strong>, smaragd = <strong>30</strong>. Llogarisim totalin me variabla
+                        dhe shumëzim sipas vlerës së çdo objekti (si në Coddy):
+                      </p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> points.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-variable">crystalls</span> <span class="pl-py-op">=</span> <span class="pl-py-number">5</span>
+<span class="pl-py-variable">coins</span> <span class="pl-py-op">=</span> <span class="pl-py-number">6</span>
+<span class="pl-py-variable">emeralds</span> <span class="pl-py-op">=</span> <span class="pl-py-number">2</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-variable">crystalls</span> <span class="pl-py-op">*</span> <span class="pl-py-number">10</span> <span class="pl-py-op">+</span> <span class="pl-py-variable">coins</span> <span class="pl-py-op">*</span> <span class="pl-py-number">2</span> <span class="pl-py-op">+</span> <span class="pl-py-variable">emeralds</span> <span class="pl-py-op">*</span> <span class="pl-py-number">30</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">3.1 · Boolean</span>
+                      <h3><code>True</code>, <code>False</code> dhe krahasimet</h3>
+                      <p>
+                        <strong>Boolean</strong> është tip me dy vlera: <code>True</code> dhe <code>False</code>. Krahasimet si <code>==</code> kthejnë boolean:
+                      </p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> compare.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-variable">x</span> <span class="pl-py-op">=</span> <span class="pl-py-number">10</span>
+<span class="pl-py-variable">y</span> <span class="pl-py-op">=</span> <span class="pl-py-number">5</span>
+<span class="pl-py-variable">result</span> <span class="pl-py-op">=</span> <span class="pl-py-variable">x</span> <span class="pl-py-op">==</span> <span class="pl-py-variable">y</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-variable">result</span><span class="pl-py-paren">)</span>   <span class="pl-py-comment"># False</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                      <p style="margin-top: 10px"><strong>Operatorët kryesorë:</strong> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>==</code> <code>!=</code></p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">3.2.1 · and</span>
+                      <h3>Operatori <code>and</code></h3>
+                      <p>
+                        <code>and</code> jep <strong>True</strong> vetëm nëse <strong>të dy</strong> kushtet janë të vërteta (si “bën shi” <strong>dhe</strong> “dhoma është e lirë”).
+                      </p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> and_op.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-variable">a</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The first number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-variable">b</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The second number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-variable">c</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The third number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-variable">a</span> <span class="pl-py-op">==</span> <span class="pl-py-variable">b</span> <span class="pl-py-op">and</span> <span class="pl-py-variable">a</span> <span class="pl-py-op">!=</span> <span class="pl-py-variable">c</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">3.2.2 · or</span>
+                      <h3>Operatori <code>or</code></h3>
+                      <p>
+                        <code>or</code> jep <strong>True</strong> nëse <strong>të paktën një</strong> kusht është i vërtetë (plazh <strong>ose</strong> skijim).
+                      </p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> or_op.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-variable">a</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The first number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-variable">b</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The second number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-variable">c</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The third number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-variable">d</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The fourth number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-variable">a</span> <span class="pl-py-op">&gt;</span> <span class="pl-py-variable">b</span> <span class="pl-py-op">or</span> <span class="pl-py-variable">c</span> <span class="pl-py-op">&gt;</span> <span class="pl-py-variable">d</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">3.2.3 · not</span>
+                      <h3>Operatori <code>not</code></h3>
+                      <p><code>not</code> <strong>mbys</strong> rezultatin: <code>not True</code> → <code>False</code>, <code>not False</code> → <code>True</code>.</p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> not_op.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span><span>3</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-variable">a</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The first number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-variable">b</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">int</span><span class="pl-py-paren">(</span><span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"The second number"</span><span class="pl-py-paren">))</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-op">not</span> <span class="pl-py-paren">(</span><span class="pl-py-variable">a</span> <span class="pl-py-op">==</span> <span class="pl-py-variable">b</span><span class="pl-py-paren">))</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">random</span>
+                      <h3><code>import random</code> dhe <code>randint</code></h3>
+                      <p>Importo modulin, pastaj <code>random.randint(a, b)</code> jep numër të plotë <strong>nga a deri në b</strong> (përfshirë kufijtë).</p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> random_ex.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span><span>3</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-keyword">import</span> random
+<span class="pl-py-variable">a</span> <span class="pl-py-op">=</span> random<span class="pl-py-op">.</span>randint<span class="pl-py-paren">(</span><span class="pl-py-number">5</span><span class="pl-py-op">,</span> <span class="pl-py-number">10</span><span class="pl-py-paren">)</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-variable">a</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                      <p style="margin-top: 10px">Për të bashkuar numër me tekst përdor <code>str(a)</code> brenda <code>print</code> me <code>+</code>.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">Kuiz</span>
+                      <h3>8 pyetje me opsione</h3>
+                      <p>
+                        Në tab-in <strong>Kuiz</strong> gjen <strong>pyetjet</strong>: lexo pyetjen, zgjidh <strong>A–D</strong>, pastaj
+                        <strong>Kontrollo</strong>. Përdor <strong>Ndihmë</strong> kur të duhet — pa terminal dhe pa shkrim kod.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="pl-slide">
+                  <h3>Gati për kuizin</h3>
+                  <p style="font-size: 17px; max-width: 56ch">
+                    Kaloni pyetjet 1–8 me radhë; çdo përgjigje e saktë shënohet në progres. Mësimi 1 mbetet me kod dhe terminal — Mësimi 2 këtu është vetëm kuiz.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-dialog__panel pl-lesson1-panel" id="panelTasks" role="tabpanel" hidden>
+          <div class="pl-card pl-card--tasks pl-card--tasks-full pl-card--tasks-lesson2-quiz" id="tasksCard">
+            <div class="task-stepper" id="taskStepper" role="tablist" aria-label="Hapat e kuizit">
+              <span class="task-stepper__label">Pyetja</span>
+              <div class="task-stepper__nums">
+                <button type="button" class="task-stepper__btn is-active" aria-selected="true">1</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">2</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">3</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">4</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">5</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">6</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">7</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">8</button>
+              </div>
+            </div>
+            <div class="task-panels task-panels--quiz">
+              <div class="task task--quiz task-panel" data-task="1">
+                <div class="quiz-card">
+                  <span class="quiz-card__kicker">Pyetja 1 / 8 · BODMAS</span>
+                  <p class="quiz-card__question">Pa shtuar kllapa, çfarë del nga <code>print(5 + 2 * 3)</code>?</p>
+                  <fieldset class="quiz-fieldset">
+                    <legend class="quiz-fieldset__legend">Zgjidh një përgjigje</legend>
+                    <label class="quiz-opt"><input type="radio" name="l2q1" value="0" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">A</span> 21</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q1" value="1" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">B</span> 11</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q1" value="2" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">C</span> 13</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q1" value="3" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">D</span> 16</span></label>
+                  </fieldset>
+                  <div class="quiz-card__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask1">Ndihmë</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask1">Kontrollo</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel1" hidden>
+                    <span class="task-hint-panel__tag">Ndihmë</span>
+                    <div class="task-hint-panel__body" id="hintText1" tabindex="-1"><p>Së pari bëhet shumëzimi: <code>2 * 3 = 6</code>, pastaj <code>5 + 6</code>.</p></div>
+                  </div>
+                  <p class="pl-feedback quiz-feedback" id="fbTask1" role="status"></p>
+                </div>
+              </div>
+
+              <div class="task task--quiz task-panel" data-task="2" hidden>
+                <div class="quiz-card">
+                  <span class="quiz-card__kicker">Pyetja 2 / 8 · Kllapa</span>
+                  <p class="quiz-card__question">Cili kod jep <strong>100</strong> kur llogaritet <code>10 + 10</code> së pari, pastaj shumëzohet me <code>5</code>?</p>
+                  <fieldset class="quiz-fieldset">
+                    <legend class="quiz-fieldset__legend">Zgjidh një përgjigje</legend>
+                    <label class="quiz-opt"><input type="radio" name="l2q2" value="0" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">A</span> <code>print((10 + 10) * 5)</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q2" value="1" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">B</span> <code>print(10 + 10 * 5)</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q2" value="2" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">C</span> <code>print(10 * 10 + 5)</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q2" value="3" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">D</span> <code>print(10 + 5 * 10)</code></span></label>
+                  </fieldset>
+                  <div class="quiz-card__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask2">Ndihmë</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask2">Kontrollo</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel2" hidden>
+                    <span class="task-hint-panel__tag">Ndihmë</span>
+                    <div class="task-hint-panel__body" id="hintText2" tabindex="-1"><p>Duhen kllapa rreth <code>10 + 10</code> që mbledhja të bëhet para shumëzimit me 5.</p></div>
+                  </div>
+                  <p class="pl-feedback quiz-feedback" id="fbTask2" role="status"></p>
+                </div>
+              </div>
+
+              <div class="task task--quiz task-panel" data-task="3" hidden>
+                <div class="quiz-card">
+                  <span class="quiz-card__kicker">Pyetja 3 / 8 · Variabla dhe pikë</span>
+                  <p class="quiz-card__question"><code>crystalls = 5</code>, <code>coins = 6</code>, <code>emeralds = 2</code>, <code>amethysts = 3</code> (ametisti = 4 pikë secili). Sa është <code>crystalls*10 + coins*2 + emeralds*30 + amethysts*4</code>?</p>
+                  <fieldset class="quiz-fieldset">
+                    <legend class="quiz-fieldset__legend">Zgjidh një përgjigje</legend>
+                    <label class="quiz-opt"><input type="radio" name="l2q3" value="0" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">A</span> 122</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q3" value="1" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">B</span> 134</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q3" value="2" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">C</span> 146</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q3" value="3" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">D</span> 130</span></label>
+                  </fieldset>
+                  <div class="quiz-card__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask3">Ndihmë</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask3">Kontrollo</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel3" hidden>
+                    <span class="task-hint-panel__tag">Ndihmë</span>
+                    <div class="task-hint-panel__body" id="hintText3" tabindex="-1"><p>Llogarit: <code>5×10 + 6×2 + 2×30 + 3×4</code>.</p></div>
+                  </div>
+                  <p class="pl-feedback quiz-feedback" id="fbTask3" role="status"></p>
+                </div>
+              </div>
+
+              <div class="task task--quiz task-panel" data-task="4" hidden>
+                <div class="quiz-card">
+                  <span class="quiz-card__kicker">Pyetja 4 / 8 · Boolean</span>
+                  <p class="quiz-card__question"><code>x = 10</code>, <code>y = 5</code>. Çfarë del nga <code>print(x == y)</code>?</p>
+                  <fieldset class="quiz-fieldset">
+                    <legend class="quiz-fieldset__legend">Zgjidh një përgjigje</legend>
+                    <label class="quiz-opt"><input type="radio" name="l2q4" value="0" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">A</span> <code>False</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q4" value="1" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">B</span> <code>True</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q4" value="2" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">C</span> 10</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q4" value="3" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">D</span> 5</span></label>
+                  </fieldset>
+                  <div class="quiz-card__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask4">Ndihmë</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask4">Kontrollo</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel4" hidden>
+                    <span class="task-hint-panel__tag">Ndihmë</span>
+                    <div class="task-hint-panel__body" id="hintText4" tabindex="-1"><p>10 nuk është i barabartë me 5, prandaj krahasimi me <code>==</code> nuk është i vërtetë.</p></div>
+                  </div>
+                  <p class="pl-feedback quiz-feedback" id="fbTask4" role="status"></p>
+                </div>
+              </div>
+
+              <div class="task task--quiz task-panel" data-task="5" hidden>
+                <div class="quiz-card">
+                  <span class="quiz-card__kicker">Pyetja 5 / 8 · <code>and</code></span>
+                  <p class="quiz-card__question"><code>a = 9</code>, <code>b = 1</code>, <code>c = 2</code>. Çfarë del nga <code>print(a &gt; b and a &gt; c)</code>?</p>
+                  <fieldset class="quiz-fieldset">
+                    <legend class="quiz-fieldset__legend">Zgjidh një përgjigje</legend>
+                    <label class="quiz-opt"><input type="radio" name="l2q5" value="0" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">A</span> <code>True</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q5" value="1" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">B</span> <code>False</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q5" value="2" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">C</span> 9</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q5" value="3" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">D</span> 2</span></label>
+                  </fieldset>
+                  <div class="quiz-card__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask5">Ndihmë</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask5">Kontrollo</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel5" hidden>
+                    <span class="task-hint-panel__tag">Ndihmë</span>
+                    <div class="task-hint-panel__body" id="hintText5" tabindex="-1"><p><code>and</code> kërkon që të dy kushtet të jenë të vërteta: 9&gt;1 dhe 9&gt;2.</p></div>
+                  </div>
+                  <p class="pl-feedback quiz-feedback" id="fbTask5" role="status"></p>
+                </div>
+              </div>
+
+              <div class="task task--quiz task-panel" data-task="6" hidden>
+                <div class="quiz-card">
+                  <span class="quiz-card__kicker">Pyetja 6 / 8 · <code>or</code></span>
+                  <p class="quiz-card__question"><code>a = 10</code>, <code>b = 5</code>, <code>c = 7</code>, <code>d = 7</code>. Çfarë del nga <code>print(a &lt; b or c == d)</code>?</p>
+                  <fieldset class="quiz-fieldset">
+                    <legend class="quiz-fieldset__legend">Zgjidh një përgjigje</legend>
+                    <label class="quiz-opt"><input type="radio" name="l2q6" value="0" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">A</span> <code>True</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q6" value="1" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">B</span> <code>False</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q6" value="2" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">C</span> 7</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q6" value="3" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">D</span> 10</span></label>
+                  </fieldset>
+                  <div class="quiz-card__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask6">Ndihmë</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask6">Kontrollo</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel6" hidden>
+                    <span class="task-hint-panel__tag">Ndihmë</span>
+                    <div class="task-hint-panel__body" id="hintText6" tabindex="-1"><p><code>a &lt; b</code> është i gabuar, por <code>c == d</code> është i vërtetë; me <code>or</code> mjafton njëra.</p></div>
+                  </div>
+                  <p class="pl-feedback quiz-feedback" id="fbTask6" role="status"></p>
+                </div>
+              </div>
+
+              <div class="task task--quiz task-panel" data-task="7" hidden>
+                <div class="quiz-card">
+                  <span class="quiz-card__kicker">Pyetja 7 / 8 · <code>not</code></span>
+                  <p class="quiz-card__question">Çfarë del nga <code>print(not (3 == 8))</code>?</p>
+                  <fieldset class="quiz-fieldset">
+                    <legend class="quiz-fieldset__legend">Zgjidh një përgjigje</legend>
+                    <label class="quiz-opt"><input type="radio" name="l2q7" value="0" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">A</span> <code>True</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q7" value="1" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">B</span> <code>False</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q7" value="2" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">C</span> 3</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q7" value="3" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">D</span> 8</span></label>
+                  </fieldset>
+                  <div class="quiz-card__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask7">Ndihmë</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask7">Kontrollo</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel7" hidden>
+                    <span class="task-hint-panel__tag">Ndihmë</span>
+                    <div class="task-hint-panel__body" id="hintText7" tabindex="-1"><p><code>3 == 8</code> është <code>False</code>; <code>not</code> e kthen në <code>True</code>.</p></div>
+                  </div>
+                  <p class="pl-feedback quiz-feedback" id="fbTask7" role="status"></p>
+                </div>
+              </div>
+
+              <div class="task task--quiz task-panel" data-task="8" hidden>
+                <div class="quiz-card">
+                  <span class="quiz-card__kicker">Pyetja 8 / 8 · <code>random</code> dhe tekst</span>
+                  <p class="quiz-card__question">Ke <code>a = random.randint(0, 10)</code> dhe do të bashkosh me tekstin <code>"You've earned "</code> dhe <code>" coins!"</code> në një <code>print</code> me <code>+</code>. Si e shndërron <code>a</code> në tekst?</p>
+                  <fieldset class="quiz-fieldset">
+                    <legend class="quiz-fieldset__legend">Zgjidh një përgjigje</legend>
+                    <label class="quiz-opt"><input type="radio" name="l2q8" value="0" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">A</span> <code>str(a)</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q8" value="1" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">B</span> <code>int(a)</code></span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q8" value="2" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">C</span> vetëm <code>a</code> pa funksion</span></label>
+                    <label class="quiz-opt"><input type="radio" name="l2q8" value="3" class="quiz-opt__input" /><span class="quiz-opt__body"><span class="quiz-opt__mark">D</span> <code>print(a)</code></span></label>
+                  </fieldset>
+                  <div class="quiz-card__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask8">Ndihmë</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask8">Kontrollo</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel8" hidden>
+                    <span class="task-hint-panel__tag">Ndihmë</span>
+                    <div class="task-hint-panel__body" id="hintText8" tabindex="-1"><p>Me <code>+</code> mes stringjeve, numri duhet bërë string me <code>str(...)</code>.</p></div>
+                  </div>
+                  <p class="pl-feedback quiz-feedback" id="fbTask8" role="status"></p>
+                </div>
+              </div>
+            </div>
+            <div class="pl-cta">
+              <p class="pl-cta__hint">Kur të përfundosh kuizin, kthehu te slides dhe lidh pyetjet me shembujt e kodit.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="./python-lesson-2.js"></script>
+    <script src="./python-lesson-upload.js"></script>
+  </body>
+</html>

@@ -1,0 +1,651 @@
+/* Full-page Lesson 1 — extra space, presentation-style slides */
+html.pl-lesson1-page,
+html.pl-lesson1-page body {
+  height: 100%;
+}
+
+html.pl-lesson1-page body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.pl-lesson1-wrap {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #d4e8f7 0%, #e2eef9 35%, #eef6ff 100%);
+  background-attachment: fixed;
+}
+
+/* —— Top bar —— */
+.pl-lesson1-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 12px clamp(16px, 3vw, 28px);
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.pl-lesson1-back {
+  font-weight: 800;
+  font-size: 14px;
+  color: #5b21b6;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  background: rgba(255, 255, 255, 0.9);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.pl-lesson1-back:hover {
+  background: rgba(124, 58, 237, 0.08);
+  transform: translateY(-1px);
+}
+
+.pl-lesson1-topbar__meta .pl-dialog__kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(71, 85, 105, 0.95);
+}
+
+.pl-lesson1-topbar__titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.pl-lesson1-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 900;
+  color: rgba(11, 18, 32, 0.95);
+}
+
+/* Progres detyrash në krye — Completed kur të 5 janë OK */
+.pl-lesson1-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(71, 85, 105, 0.95);
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.pl-lesson1-status--done {
+  color: #14532d;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.14));
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.pl-lesson-upload-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: inherit;
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  background: rgba(124, 58, 237, 0.1);
+  color: #5b21b6;
+  transition: background 0.15s, transform 0.15s, border-color 0.15s;
+}
+
+.pl-lesson-upload-toggle:hover {
+  background: rgba(124, 58, 237, 0.16);
+}
+
+.pl-lesson-upload-toggle[aria-expanded="true"] {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: rgba(124, 58, 237, 0.5);
+}
+
+.pl-lesson-upload-panel.pl-code-upload {
+  margin-top: 0;
+  padding: 12px clamp(16px, 3vw, 28px) 16px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(248, 250, 252, 0.75);
+}
+
+.pl-lesson1-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.pl-lesson1-tabs .pl-dialog__tab {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+/* —— Main content —— */
+.pl-lesson1-main {
+  flex: 1;
+  width: min(1420px, 98vw);
+  margin: 0 auto;
+  padding: 10px clamp(12px, 2vw, 24px) 40px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Teksti i vogël vetëm mbi slides — Tasks fillon menjëherë pa këtë hapësirë */
+.pl-lesson1-context {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(71, 85, 105, 0.95);
+  max-width: 55ch;
+}
+
+.pl-lesson1-context code {
+  font-size: 11px;
+  padding: 1px 5px;
+}
+
+/* Kur je te Tasks: sa më pak boshllëk lart */
+.pl-lesson1-main:has(#panelTasks:not([hidden])) {
+  padding-top: 0;
+}
+
+html.pl-lesson1-page #panelTasks.pl-lesson1-panel {
+  margin-top: 0;
+}
+
+/* Tab Tasks: header + main më të ulët, detyrat më pranë top bar */
+.pl-lesson1-wrap--tasks .pl-lesson1-topbar {
+  padding: 6px clamp(12px, 2.5vw, 20px);
+  gap: 8px 14px;
+}
+
+.pl-lesson1-wrap--tasks .pl-lesson1-topbar__meta .pl-dialog__kicker {
+  margin-bottom: 0;
+  font-size: 10px;
+}
+
+.pl-lesson1-wrap--tasks .pl-lesson1-title {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.pl-lesson1-wrap--tasks .pl-lesson1-tabs .pl-dialog__tab {
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.pl-lesson1-wrap--tasks .pl-lesson1-back {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.pl-lesson1-wrap--tasks .pl-lesson1-main {
+  padding-top: 0;
+}
+
+.pl-lesson1-wrap--tasks #panelTasks.pl-lesson1-panel {
+  margin-top: -6px;
+}
+
+.pl-lesson1-wrap--tasks #tasksCard.pl-card--tasks-lesson1 {
+  margin-top: -12px;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+}
+
+/* Tasks: gjerësi 100% (jo vetëm max 1420px si te Slides) */
+.pl-lesson1-wrap--tasks .pl-lesson1-main {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pl-lesson1-wrap--tasks .pl-lesson1-panel#panelTasks,
+.pl-lesson1-wrap--tasks #tasksCard.pl-card--tasks-lesson1 {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pl-lesson1-wrap--tasks .task-panels,
+.pl-lesson1-wrap--tasks .task--split--lesson1 {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pl-lesson1-wrap--tasks .task__work {
+  width: 100%;
+  max-width: 100%;
+  align-items: stretch;
+}
+
+.pl-lesson1-wrap--tasks .task-editor-vscode,
+.pl-lesson1-wrap--tasks .task-output,
+.pl-lesson1-wrap--tasks .pl-vscode-frame,
+.pl-lesson1-wrap--tasks .pl-codeeditor-host--in-vscode {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pl-lesson1-wrap--tasks .pl-codeeditor-host--in-vscode .CodeMirror {
+  width: 100% !important;
+}
+
+.pl-lesson1-wrap--tasks .task__guide--coddy {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Pa header “Practice tasks” — stepper është i pari */
+html.pl-lesson1-page #tasksCard.pl-card--tasks-lesson1 {
+  padding-top: 10px;
+}
+
+html.pl-lesson1-page #tasksCard .task-stepper {
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.pl-lesson1-wrap--tasks #tasksCard .task-stepper {
+  margin-top: 2px;
+}
+
+/* Slide stage — tall, “real slides” feel */
+.pl-lesson1-stage {
+  flex: 1;
+  min-height: min(58vh, 620px);
+  display: flex;
+  flex-direction: column;
+}
+
+.pl-lesson1-stage .pl-lesson-toolbar {
+  margin-bottom: 14px;
+}
+
+.pl-lesson1-stage .pl-canvas-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.pl-lesson1-stage .pl-deck {
+  width: 100%;
+  min-height: min(52vh, 560px);
+}
+
+/* Presentation card behind each slide */
+html.pl-lesson1-page .pl-lesson1-stage .pl-slide {
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 36px) clamp(18px, 2.5vw, 32px);
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 55%, #f1f5f9 100%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+}
+
+html.pl-lesson1-page .pl-lesson1-stage .pl-slide-bubble h3,
+html.pl-lesson1-page .pl-lesson1-stage .pl-slide > h3 {
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  margin: 0 0 12px;
+}
+
+html.pl-lesson1-page .pl-lesson1-stage .pl-slide-bubble p,
+html.pl-lesson1-page .pl-lesson1-stage .pl-slide > p {
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.65;
+}
+
+html.pl-lesson1-page .pl-lesson1-stage .pl-slide-svg {
+  width: 100%;
+  max-height: min(38vh, 340px);
+  height: auto;
+  border-radius: 16px;
+}
+
+/* Bigger fake IDE in slides */
+html.pl-lesson1-page .pl-lesson1-stage .pl-vscode-pre {
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.55;
+  padding: 14px 16px;
+}
+
+html.pl-lesson1-page .pl-lesson1-stage .pl-vscode-gutter span {
+  font-size: 13px;
+  min-height: 1.55em;
+}
+
+/* Slide me kod të gjatë (loja e plotë) */
+html.pl-lesson1-page .pl-slide-codebox--tall .pl-vscode-pre--compact {
+  font-size: clamp(11px, 1.1vw, 13px);
+  line-height: 1.45;
+  max-height: min(42vh, 320px);
+  overflow: auto;
+  white-space: pre;
+  word-break: normal;
+}
+
+/* Tasks panel full width below when tab active */
+#panelTasks.pl-lesson1-panel {
+  flex: 1;
+  min-height: min(78vh, 900px);
+}
+
+html.pl-lesson1-page #panelTasks.pl-lesson1-panel .pl-codeeditor-host .CodeMirror,
+html.pl-lesson1-page #panelTasks.pl-lesson1-panel .pl-codeeditor-host .CodeMirror-scroll {
+  min-height: 360px;
+}
+
+html.pl-lesson1-page #panelTasks.pl-lesson1-panel {
+  overflow: visible;
+}
+
+/* —— Lesson 1 tasks: më shumë hapësirë, editor majtas / Coddy djathtas —— */
+html.pl-lesson1-page .task--split--lesson1 {
+  grid-template-columns: minmax(0, 1.22fr) minmax(300px, 1fr);
+  gap: clamp(20px, 2.5vw, 32px);
+  align-items: stretch;
+}
+
+html.pl-lesson1-page .task--split--lesson1 .task__work {
+  gap: 14px;
+}
+
+html.pl-lesson1-page .task--split--lesson1 .task-output__console {
+  min-height: 150px;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 14px 16px;
+}
+
+html.pl-lesson1-page #tasksCard.pl-card--tasks-lesson1 {
+  padding-bottom: 20px;
+}
+
+/* Badge Coddy */
+.task-coddy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(34, 197, 94, 0.12));
+  border: 1px solid rgba(124, 58, 237, 0.22);
+}
+
+.task-coddy-badge__icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.task-coddy-badge__text {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #5b21b6;
+}
+
+html.pl-lesson1-page .task__guide--coddy {
+  padding: clamp(16px, 2vw, 22px);
+  min-width: 0;
+}
+
+html.pl-lesson1-page .task__guide--coddy h3 {
+  font-size: clamp(16px, 1.4vw, 18px);
+}
+
+html.pl-lesson1-page .task__guide--coddy p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* Screenshot frame — pamje si foto e terminalit */
+.task-expected--screenshot {
+  margin-top: 18px;
+}
+
+/* Screenshot në kolonën e djathtë të detyrave (guide) */
+html.pl-lesson1-page .task__guide .task-expected--in-guide {
+  margin-top: 14px;
+}
+
+html.pl-lesson1-page .task__guide .task-expected--in-guide .task-expected__caption {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+html.pl-lesson1-page .task__guide .task-expected--in-guide .task-expected__screenshot-frame {
+  padding: 8px;
+}
+
+html.pl-lesson1-page .task__guide .task-expected--in-guide .task-expected__sample {
+  font-size: clamp(12px, 1.15vw, 14px);
+  line-height: 1.55;
+  min-height: 0;
+  padding: 12px 14px 14px;
+}
+
+html.pl-lesson1-page .task__guide .task-expected--in-guide .task-expected__sub {
+  margin-top: 8px;
+}
+
+.task-expected--screenshot .task-expected__caption {
+  color: #0f766e;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.task-expected__sub {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(71, 85, 105, 0.95);
+}
+
+.task-expected__screenshot-frame {
+  padding: 10px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #e2e8f0, #f1f5f9);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04), 0 18px 40px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.task-expected__screenshot-frame .task-expected__card {
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.task-expected__terminal-chrome {
+  padding: 6px 12px 8px;
+  background: #161b22;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.task-expected__terminal-tab {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: ui-monospace, monospace;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.task-expected--screenshot .task-expected__sample {
+  padding: 18px 20px 22px;
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.65;
+  min-height: 5.5em;
+}
+
+.task-expected__dim {
+  display: block;
+  color: rgba(126, 231, 135, 0.45);
+  font-weight: 500;
+  margin-bottom: 0.35em;
+}
+
+.task-expected__out {
+  color: #aff5b4;
+  font-weight: 600;
+  text-shadow: 0 0 20px rgba(74, 222, 128, 0.25);
+}
+
+/* Hint panel me paragrafë */
+html.pl-lesson1-page .task-hint-panel__body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(11, 18, 32, 0.9);
+}
+
+html.pl-lesson1-page .task-hint-panel__body p {
+  margin: 0 0 10px;
+}
+
+html.pl-lesson1-page .task-hint-panel__body p:last-child {
+  margin-bottom: 0;
+}
+
+html.pl-lesson1-page .task-hint-panel__body code {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #92400e;
+}
+
+html.pl-lesson1-page .task-hint-panel__code-line {
+  display: block;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  color: #0f172a;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 960px) {
+  html.pl-lesson1-page .task--split--lesson1 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Embed: minimal chrome */
+html.pl-lesson1-embed .pl-lesson1-back {
+  display: none;
+}
+
+html.pl-lesson1-embed .pl-lesson1-topbar {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  .pl-lesson1-stage .pl-deck {
+    min-height: 420px;
+  }
+
+  html.pl-lesson1-page .pl-lesson1-stage .pl-slide--canvas .pl-slide-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Task editors: dritare si Visual Studio Code + CodeMirror brenda */
+html.pl-lesson1-page .pl-vscode-editor--codemirror {
+  display: block;
+  min-height: 0;
+  background: #1e1e1e;
+}
+
+html.pl-lesson1-page .task-editor-vscode.pl-slide-codebox {
+  margin-top: 8px;
+}
+
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode {
+  border-radius: 0;
+  border: none;
+  background: #1e1e1e;
+  min-height: 180px;
+  box-shadow: none;
+  /* overflow: hidden te .pl-codeeditor-host e prish margin/gutter të CodeMirror 5 */
+  overflow: visible !important;
+}
+
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode .CodeMirror {
+  border-radius: 0;
+  min-height: 180px;
+  direction: ltr;
+  text-align: left;
+}
+
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode .CodeMirror-scroll {
+  min-height: 180px;
+}
+
+/* Gutter + numra rreshtash si Visual Studio Code (Dark+) */
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode .cm-s-material-darker .CodeMirror-gutters {
+  background: #252526 !important;
+  border-right: 1px solid #1e1e1e !important;
+}
+
+/* Mos e zgjero gutter-in me “ch” para se të matet — përndryshe kursori del “mbi” 1 */
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode .cm-s-material-darker .CodeMirror-linenumber {
+  color: #858585 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  font-family: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace !important;
+  padding: 0 10px 0 8px !important;
+  min-width: 22px !important;
+  text-align: right;
+  box-sizing: content-box;
+}
+
+/* Rreshti aktiv — ngjyrë si default VS Code (line highlight) */
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode .cm-s-material-darker .CodeMirror-activeline-background {
+  background: rgba(38, 79, 120, 0.25) !important;
+}
+
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode .cm-s-material-darker .CodeMirror-activeline-gutter {
+  background: rgba(38, 79, 120, 0.25) !important;
+}
+
+html.pl-lesson1-page
+  .pl-codeeditor-host--in-vscode
+  .cm-s-material-darker
+  .CodeMirror-activeline-gutter
+  .CodeMirror-linenumber {
+  color: #c6c6c6 !important;
+}
+
+/* Lartësi rreshti + pak hapësirë majtas pas gutter-it (si VS Code) */
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode .CodeMirror pre.CodeMirror-line,
+html.pl-lesson1-page .pl-codeeditor-host--in-vscode .CodeMirror pre.CodeMirror-line-like {
+  font-size: 14px !important;
+  line-height: 22px !important;
+  padding: 0 10px 0 8px !important;
+}

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python · Learn with Coddy</title>
+    <meta name="description" content="Python lessons for kids — slides, practice, and in-browser coding." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./python-lessons.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="pl-header">
+        <div class="pl-header__inner">
+          <a class="pl-brand" href="./index.html">
+            <img class="pl-brand__logo pl-brand__logo--coddy" src="./assets/coddy-logo.png" alt="Coddy" width="52" height="44" />
+            <span class="pl-brand__text">Learn with Coddy</span>
+          </a>
+          <nav class="pl-nav" aria-label="Primary">
+            <a class="pl-nav__link" href="./index.html#meso">Courses</a>
+            <a class="pl-nav__link" href="./index.html#pse">Why us</a>
+            <a class="pl-nav__link" href="./index.html#kontakt">Contact</a>
+          </nav>
+          <div class="pl-header__right">
+            <span class="pl-header__pill">Python track</span>
+            <a class="pl-header__cta" href="./index.html#start">Get started</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="pl-main">
+        <!-- Jashta kartës së mësimeve Python — para titullit dhe grid-it të leksioneve -->
+        <div class="wwd wwd--first wwd--above-lessons" aria-label="What you will do">
+          <div class="wwd__inner">
+            <h2 class="wwd__title">
+              <span class="wwd__title-teal">WHAT</span> <span class="wwd__title-green">YOU'LL DO</span>
+            </h2>
+            <p class="wwd__subtitle">Three habits that make coding click — read, type, run.</p>
+            <div class="wwd__cards">
+              <article class="wwd-card">
+                <div class="wwd-card__body">
+                  <h3 class="wwd-card__title">READ</h3>
+                  <p class="wwd-card__text">Follow slides like a story. Notice patterns in the example code.</p>
+                </div>
+              </article>
+              <article class="wwd-card wwd-card--featured">
+                <div class="wwd-card__body">
+                  <h3 class="wwd-card__title">TYPE</h3>
+                  <p class="wwd-card__text">Write code yourself — small changes teach more than copy-paste.</p>
+                </div>
+              </article>
+              <article class="wwd-card">
+                <div class="wwd-card__body">
+                  <h3 class="wwd-card__title">RUN</h3>
+                  <p class="wwd-card__text">Press Run, read the output, fix mistakes, try again.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <section class="pl-hero" id="lessonHero" aria-label="Python lessons">
+          <div class="pl-hero__titleRow">
+            <div class="pl-hero__top">
+              <span class="pl-pill">Beginner path · ages 8+</span>
+              <h1 class="pl-title">Python lessons</h1>
+              <p class="pl-subtitle">
+                Short slides, then hands-on tasks. Run real Python in the browser, check your answers, and build
+                confidence step by step.
+              </p>
+            </div>
+          </div>
+
+          <div class="lesson-cards" role="list" aria-label="30 Python lessons">
+            <button type="button" class="lesson-card" data-lesson="1" role="listitem">
+              <span class="lesson-card__num">1</span>
+              <span class="lesson-card__label">print, +, input · si në slides</span>
+              <span class="lesson-card__completed-label" id="lessonCard1Completed" hidden>Completed</span>
+            </button>
+            <button type="button" class="lesson-card" data-lesson="2" role="listitem">
+              <span class="lesson-card__num">2</span>
+              <span class="lesson-card__label">Mësimi 2 · kuiz (BODMAS, booleans, logjikë, random)</span>
+              <span class="lesson-card__completed-label" id="lessonCard2Completed" hidden>Completed</span>
+            </button>
+            <div class="lesson-card lesson-card--locked" data-lesson="3" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">3</span>
+              <span class="lesson-card__label">Numbers &amp; math</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="4" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">4</span>
+              <span class="lesson-card__label">Strings</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="5" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">5</span>
+              <span class="lesson-card__label">Booleans · True / False</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="6" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">6</span>
+              <span class="lesson-card__label">Comments</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="7" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">7</span>
+              <span class="lesson-card__label">if and else</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="8" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">8</span>
+              <span class="lesson-card__label">elif chains</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="9" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">9</span>
+              <span class="lesson-card__label">while loops</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="10" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">10</span>
+              <span class="lesson-card__label">for and range</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="11" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">11</span>
+              <span class="lesson-card__label">Lists</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="12" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">12</span>
+              <span class="lesson-card__label">append &amp; pop</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="13" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">13</span>
+              <span class="lesson-card__label">for each item</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="14" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">14</span>
+              <span class="lesson-card__label">Define functions</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="15" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">15</span>
+              <span class="lesson-card__label">Function arguments</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="16" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">16</span>
+              <span class="lesson-card__label">return</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="17" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">17</span>
+              <span class="lesson-card__label">dict basics</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="18" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">18</span>
+              <span class="lesson-card__label">Building messages</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="19" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">19</span>
+              <span class="lesson-card__label">Nested if</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="20" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">20</span>
+              <span class="lesson-card__label">break &amp; continue</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="21" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">21</span>
+              <span class="lesson-card__label">Randomness</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="22" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">22</span>
+              <span class="lesson-card__label">Tuples</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="23" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">23</span>
+              <span class="lesson-card__label">membership (in)</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="24" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">24</span>
+              <span class="lesson-card__label">List slicing</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="25" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">25</span>
+              <span class="lesson-card__label">Inside functions</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="26" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">26</span>
+              <span class="lesson-card__label">Debugging mindset</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="27" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">27</span>
+              <span class="lesson-card__label">String drills</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="28" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">28</span>
+              <span class="lesson-card__label">Building lists</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="29" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">29</span>
+              <span class="lesson-card__label">Put it together</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+            <div class="lesson-card lesson-card--locked" data-lesson="30" role="listitem" aria-disabled="true">
+              <span class="lesson-card__num">30</span>
+              <span class="lesson-card__label">You leveled up · review</span>
+              <span class="lesson-card__soon">Soon</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="pl-progress" id="plProgress" aria-label="Your progress">
+          <div class="pl-progress__card">
+            <h2 class="pl-progress__title">Your progress</h2>
+            <p class="pl-progress__line">
+              <span class="pl-progress__label">Lesson 1 tasks:</span>
+              <strong id="plProgressL1">0 / 7</strong>
+              <span class="pl-progress__sep" aria-hidden="true"> · </span>
+              <span class="pl-progress__label">Lesson 2 tasks:</span>
+              <strong id="plProgressL2">0 / 8</strong>
+              <span class="pl-progress__sep" aria-hidden="true"> · </span>
+              <span class="pl-progress__label">Progress:</span>
+              <strong id="plProgressPct">0%</strong>
+            </p>
+            <div
+              class="pl-progress__bar"
+              id="plProgressBar"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Lessons 1–2 task completion"
+            >
+              <div class="pl-progress__fill" id="plProgressFill" style="width: 0%"></div>
+            </div>
+            <p class="pl-progress__line pl-progress__line--tight">
+              <span class="pl-progress__label">Lessons completed:</span>
+              <strong id="plProgressLessons">0 / 30</strong>
+              <span class="pl-progress__muted" id="plProgressUnlockedNote"> · Lessons 1–2 open; 3–30 soon</span>
+            </p>
+            <p class="pl-progress__fraction" id="plProgressSub">Open Lesson 1 and pass all tasks with <strong>Check</strong>.</p>
+            <p class="pl-progress__tasks">Tip: use <strong>Check</strong> after <strong>Run</strong> to verify your output.</p>
+            <p class="pl-progress__hint">Stuck? Use <strong>Hint</strong> — it nudges you without giving the full answer.</p>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="pl-footer">
+        <div class="pl-footer__inner pl-footer__inner--wide">
+          <a class="pl-footer__brand" href="./index.html">
+            <img class="pl-footer__logo pl-footer__logo--coddy" src="./assets/coddy-logo.png" alt="Coddy" width="40" height="34" />
+            Learn with Coddy
+          </a>
+          <nav class="pl-footer__nav" aria-label="Footer">
+            <a href="./index.html#meso">Courses</a>
+            <a href="./index.html#pse">Why us</a>
+          </nav>
+          <p class="pl-footer__copy">© <span id="plYear"></span> Learn with Coddy · Python track</p>
+        </div>
+      </footer>
+    </div>
+
+    <dialog class="pl-dialog pl-dialog--soon" id="soonDialog" aria-labelledby="soonTitle">
+      <div class="pl-dialog__soon-inner">
+        <h2 class="pl-dialog__soon-title" id="soonTitle">Coming soon</h2>
+        <p class="pl-dialog__soon-text">Lessons 2–30 are coming soon. Lesson 1 is ready — open it from the cards above.</p>
+        <button type="button" class="pl-btn pl-btn--primary" id="soonClose">OK</button>
+      </div>
+    </dialog>
+
+    <script src="./python-lessons.js"></script>
+  </body>
+</html>

@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en" class="pl-lesson1-page" data-lesson-code-slot="1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lesson 1 · Python · print, +, input · Learn with Coddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css"
+    />
+    <link rel="stylesheet" href="./python-lessons.css" />
+    <link rel="stylesheet" href="./python-lesson-1.css" />
+  </head>
+  <body>
+    <div class="pl-lesson1-wrap">
+      <header class="pl-lesson1-topbar">
+        <a class="pl-lesson1-back" href="./python-lessons.html">← All lessons</a>
+        <div class="pl-lesson1-topbar__meta">
+          <p class="pl-dialog__kicker">Lesson 1</p>
+          <div class="pl-lesson1-topbar__titleRow">
+            <h1 class="pl-lesson1-title">Python · print, + dhe input</h1>
+            <span class="pl-lesson1-status" id="lesson1StatusBadge" aria-live="polite">0/7 tasks</span>
+            <button
+              type="button"
+              class="pl-lesson-upload-toggle"
+              id="lessonUploadToggle"
+              aria-expanded="false"
+              aria-controls="lessonUploadPanel"
+            >
+              Upload
+            </button>
+          </div>
+        </div>
+        <div class="pl-dialog__tabs pl-lesson1-tabs" role="tablist">
+          <button type="button" class="pl-dialog__tab is-active" id="tabSlides" role="tab" aria-selected="true">
+            <span class="pl-dialog__tab-icon" aria-hidden="true">📖</span> Slides
+          </button>
+          <button type="button" class="pl-dialog__tab" id="tabTasks" role="tab" aria-selected="false">
+            <span class="pl-dialog__tab-icon" aria-hidden="true">💻</span> Tasks
+          </button>
+        </div>
+      </header>
+
+      <div
+        class="pl-lesson-upload-panel pl-code-upload"
+        id="lessonUploadPanel"
+        hidden
+        aria-labelledby="lessonCodeUploadTitle"
+      >
+        <div class="pl-code-upload__inner">
+          <h2 class="pl-code-upload__title" id="lessonCodeUploadTitle">Kodi që mësuat sot</h2>
+          <p class="pl-code-upload__lead">
+            Ngjit kodin nga mësimi, ose zgjidh një skedar <code>.py</code> nga kompjuteri. Mund ta ruash në këtë shfletues,
+            ta kopjosh ose ta shkarkosh për t’ia dërguar mësuesit (email, WhatsApp, Classroom — sipas klasës).
+          </p>
+          <label class="pl-visually-hidden" for="lessonCodeUploadTextarea">Kodi Python</label>
+          <textarea
+            id="lessonCodeUploadTextarea"
+            class="pl-code-upload__textarea"
+            rows="14"
+            spellcheck="false"
+            placeholder="# Shembull: ngjit këtu print(&quot;Hello&quot;) ose përdor &quot;Zgjidh skedar .py&quot; më poshtë…"
+          ></textarea>
+          <div class="pl-code-upload__toolbar">
+            <input type="file" id="lessonCodeUploadFile" accept=".py,.txt,text/plain" hidden />
+            <button type="button" class="pl-btn pl-code-upload__btn" id="lessonCodeUploadPickFile">Zgjidh skedar .py</button>
+            <button type="button" class="pl-btn pl-code-upload__btn" id="lessonCodeUploadSave">Ruaj në këtë shfletues</button>
+            <button type="button" class="pl-btn pl-btn--primary pl-code-upload__btn" id="lessonCodeUploadDownload">Shkarko .py</button>
+            <button type="button" class="pl-btn pl-code-upload__btn" id="lessonCodeUploadCopy">Kopjo në clipboard</button>
+            <button type="button" class="pl-btn pl-btn--ghost pl-code-upload__btn" id="lessonCodeUploadClear">Pastro</button>
+          </div>
+          <p class="pl-code-upload__note">
+            Pa server: kodi <strong>nuk ngarkohet automatikisht</strong> te Coddy. Përdor <strong>Shkarko .py</strong> ose
+            <strong>Kopjo</strong>, pastaj dërgoje sipas udhëzimeve të mësuesit.
+          </p>
+          <p class="pl-code-upload__status" id="lessonCodeUploadStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <main class="pl-lesson1-main">
+        <div class="pl-dialog__panel pl-lesson1-panel" id="panelSlides" role="tabpanel">
+          <p class="pl-lesson1-context" id="lessonDialogContext">
+            <code>print()</code> · bashkim teksti me <code>+</code> · <code>input()</code> · variabla — si në slides.
+          </p>
+          <div class="pl-lesson1-stage">
+            <div class="pl-lesson-toolbar">
+              <div class="pl-lesson-toolbar__nav">
+                <button type="button" class="pl-btn pl-btn--ghost" id="deckPrev">← Prev</button>
+                <button type="button" class="pl-btn pl-btn--primary" id="deckNext">Next →</button>
+              </div>
+              <span class="pl-deck__meta pl-deck__meta--big" id="deckMeta">1 / 9</span>
+            </div>
+            <div class="pl-canvas-stage">
+              <div class="pl-deck" id="deckSlides">
+                <!-- 1 -->
+                <article class="pl-slide is-active pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-visual" aria-hidden="true">
+                      <svg class="pl-slide-svg" viewBox="0 0 560 260" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="560" height="260" rx="18" fill="#f0fdf4" />
+                        <rect x="36" y="88" width="100" height="64" rx="12" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2" />
+                        <text x="54" y="128" fill="#4c1d95" font-size="13" font-weight="800" font-family="system-ui">TI</text>
+                        <path d="M145 120 L195 120" stroke="#64748b" stroke-width="3" />
+                        <polygon points="195,115 210,120 195,125" fill="#64748b" />
+                        <rect x="218" y="76" width="124" height="88" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="2" />
+                        <text x="236" y="116" fill="#0c4a6e" font-size="12" font-weight="800" font-family="system-ui">PYTHON</text>
+                        <path d="M347 120 L397 120" stroke="#64748b" stroke-width="3" />
+                        <polygon points="397,115 412,120 397,125" fill="#64748b" />
+                        <rect x="420" y="80" width="104" height="80" rx="12" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" />
+                        <text x="438" y="116" fill="#14532d" font-size="11" font-weight="800" font-family="system-ui">EKRAN</text>
+                        <text x="40" y="44" fill="#14532d" font-size="17" font-weight="900" font-family="system-ui">Çfarë është Python?</text>
+                        <text x="40" y="210" fill="#334155" font-size="13" font-family="system-ui">Shkruan udhëzime të shkurtra → Python i lexon → del rezultati në ekran.</text>
+                      </svg>
+                    </div>
+                    <div class="pl-slide-bubble">
+                      <span class="pl-slide-bubble__who">Fillimi</span>
+                      <h3>Python është një gjuhë programimi</h3>
+                      <p>
+                        Ti shkruan <strong>kod</strong> (udhëzime), kompjuteri i ekzekuton me motorin e Python-it, dhe ti sheh
+                        përgjigjen në <strong>terminal</strong> ose konsolë. Sot mësojmë <code>print</code>,
+                        <code>input</code> dhe si të bashkosh tekst me <code>+</code>.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 2 -->
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">print</span>
+                      <h3>Çfarë është <code>print()</code>?</h3>
+                      <p>
+                        <code>print</code> është një <strong>funksion</strong>: i thua Python-it “shfaq këtë në ekran”.
+                        Teksti shkruhet brenda <strong>thonjëzave</strong> <code>"..."</code>.
+                      </p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> shembull.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-string">"Përshëndetje!"</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 3 -->
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">Screenshot</span>
+                      <h3>Si duket kur ekzekuton <code>print</code></h3>
+                      <p style="margin-bottom: 10px">Më poshtë është pamje si <strong>screenshot</strong> i terminalit: më sipër kodi, më poshtë çfarë del.</p>
+                      <div class="task-expected task-expected--screenshot">
+                        <p class="task-expected__caption">Pamje terminali (mockup)</p>
+                        <div class="task-expected__screenshot-frame">
+                          <div class="task-expected__card">
+                            <div class="task-expected__window">
+                              <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                              <span class="task-expected__win-title">Terminal</span>
+                            </div>
+                            <pre class="task-expected__sample" aria-label="Output"><span class="task-expected__dim">$ python shembull.py</span>
+<span class="task-expected__out">Hi!</span></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 4 -->
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">Shembull</span>
+                      <h3>Dy rreshta kod → dy rreshta në ekran</h3>
+                      <p>Python lexon nga <strong>lart poshtë</strong>. Çdo <code>print</code> shton një rresht të ri në dalje.</p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> dy_print.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-string">"Hello"</span><span class="pl-py-paren">)</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-string">"Coddy"</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="task-expected task-expected--screenshot" style="margin-top: 14px">
+                        <p class="task-expected__caption">Screenshot — output</p>
+                        <div class="task-expected__screenshot-frame">
+                          <div class="task-expected__card">
+                            <div class="task-expected__window">
+                              <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                              <span class="task-expected__win-title">Terminal</span>
+                            </div>
+                            <pre class="task-expected__sample"><span class="task-expected__dim">$ python dy_print.py</span>
+<span class="task-expected__out">Hello</span>
+<span class="task-expected__out">Coddy</span></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 5 -->
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">Operatori +</span>
+                      <h3>Bashko <strong>stringje</strong> me <code>+</code></h3>
+                      <p>Në mes të teksteve në thonjëza, <code>+</code> i ngjit në një fjali të vetme.</p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> plus_text.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-string">"Learn "</span> <span class="pl-py-op">+</span> <span class="pl-py-string">"Python"</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="task-expected task-expected--screenshot" style="margin-top: 14px">
+                        <p class="task-expected__caption">Screenshot — output</p>
+                        <div class="task-expected__screenshot-frame">
+                          <div class="task-expected__card">
+                            <div class="task-expected__window">
+                              <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                              <span class="task-expected__win-title">Terminal</span>
+                            </div>
+                            <pre class="task-expected__sample"><span class="task-expected__dim">$ python plus_text.py</span>
+<span class="task-expected__out">Learn Python</span></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 6 -->
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">+ me numra</span>
+                      <h3>Mbledhje brenda <code>print</code></h3>
+                      <p>Numrat <strong>pa thonjëza</strong>. <code>+</code> midis numrave është mbledhja matematikore.</p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> plus_num.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-number">3</span> <span class="pl-py-op">+</span> <span class="pl-py-number">4</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="task-expected task-expected--screenshot" style="margin-top: 14px">
+                        <p class="task-expected__caption">Screenshot — output</p>
+                        <div class="task-expected__screenshot-frame">
+                          <div class="task-expected__card">
+                            <div class="task-expected__window">
+                              <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                              <span class="task-expected__win-title">Terminal</span>
+                            </div>
+                            <pre class="task-expected__sample"><span class="task-expected__dim">$ python plus_num.py</span>
+<span class="task-expected__out">7</span></pre>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 7 -->
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">input</span>
+                      <h3>Lexo çfarë shkruan përdoruesi</h3>
+                      <p>
+                        <code>input("pyetja")</code> ndalon programin, pret një rresht tekst, dhe e ruan në një
+                        <strong>variabël</strong>. Pastaj mund ta përdorësh me <code>print</code> dhe <code>+</code>.
+                      </p>
+                      <div class="pl-slide-codebox pl-slide-codebox--vscode">
+                        <div class="pl-vscode-frame">
+                          <div class="pl-vscode-titlebar">
+                            <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                            <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> input_emri.py</span>
+                          </div>
+                          <div class="pl-vscode-editor">
+                            <div class="pl-vscode-gutter"><span>1</span><span>2</span></div>
+                            <pre class="pl-vscode-pre"><code><span class="pl-py-variable">emri</span> <span class="pl-py-op">=</span> <span class="pl-py-builtin">input</span><span class="pl-py-paren">(</span><span class="pl-py-string">"Si quhesh? "</span><span class="pl-py-paren">)</span>
+<span class="pl-py-builtin">print</span><span class="pl-py-paren">(</span><span class="pl-py-string">"Mirë se erdhe, "</span> <span class="pl-py-op">+</span> <span class="pl-py-variable">emri</span> <span class="pl-py-op">+</span> <span class="pl-py-string">"!"</span><span class="pl-py-paren">)</span></code></pre>
+                          </div>
+                        </div>
+                      </div>
+                      <p style="margin-top: 12px; font-size: 14px; color: rgba(71,85,105,0.95)">Në shfletues, <strong>Run</strong> hap një dritare (prompt) ku shkruan përgjigjen.</p>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 8 -->
+                <article class="pl-slide pl-slide--canvas">
+                  <div class="pl-slide-layout">
+                    <div class="pl-slide-bubble" style="grid-column: 1 / -1">
+                      <span class="pl-slide-bubble__who">Tasks</span>
+                      <h3><strong>Run</strong> dhe <strong>Check</strong></h3>
+                      <p>
+                        <strong>Run</strong> ekzekuton kodin dhe për <code>input</code> përdor dritaren e shfletuesit.
+                        <strong>Check</strong> përsërit ekzekutimin me <em>përgjigje testi të fiksuara</em>, që të dimë nëse
+                        dalja përputhet me detyrën. Shfleto slides dhe pastaj provo <strong>7 detyrat</strong> në tab-in Tasks.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- 9 -->
+                <article class="pl-slide">
+                  <h3>Gati për detyra</h3>
+                  <p style="font-size: 17px; max-width: 56ch">
+                    Çdo detyrë përdor vetëm ato që pate në slides: <code>print</code>, disa rreshta, <code>+</code> me tekst ose
+                    numra, <code>input</code> dhe variabla. Fillo nga Task 1 dhe përdor <strong>Hint</strong> kur të duhet.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pl-dialog__panel pl-lesson1-panel" id="panelTasks" role="tabpanel" hidden>
+          <div class="pl-card pl-card--tasks pl-card--tasks-full pl-card--tasks-lesson1" id="tasksCard">
+            <div class="task-stepper" id="taskStepper" role="tablist" aria-label="Task steps">
+              <span class="task-stepper__label">Task</span>
+              <div class="task-stepper__nums">
+                <button type="button" class="task-stepper__btn is-active" aria-selected="true">1</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">2</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">3</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">4</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">5</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">6</button>
+                <button type="button" class="task-stepper__btn" aria-selected="false">7</button>
+              </div>
+            </div>
+            <div class="task-panels">
+              <div class="task task--split task--split--lesson1 task-panel" data-task="1">
+                <div class="task__work">
+                  <span class="task__label">Editor · si Visual Studio Code</span>
+                  <div class="pl-slide-codebox pl-slide-codebox--vscode task-editor-vscode" aria-label="Python editor">
+                    <div class="pl-vscode-frame">
+                      <div class="pl-vscode-titlebar">
+                        <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                        <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> task1_print.py</span>
+                      </div>
+                      <div class="pl-vscode-editor pl-vscode-editor--codemirror">
+                        <div class="pl-codeeditor-host pl-codeeditor-host--in-vscode">
+                          <textarea class="js-cm" id="codeTask1" spellcheck="false"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-output">
+                    <div class="task-output__head">
+                      <span class="task-output__label">Terminal / console</span>
+                      <button type="button" class="pl-btn pl-btn--run" id="runTask1">Run</button>
+                    </div>
+                    <pre class="task-output__console" id="outTask1" aria-live="polite"></pre>
+                  </div>
+                  <div class="task__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask1">Hint</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask1">Check</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel1" hidden>
+                    <span class="task-hint-panel__tag">Hint</span>
+                    <div class="task-hint-panel__body" id="hintText1" tabindex="-1">
+                      <p>Si në slide: <code>print("...")</code> me tekst brenda thonjëzave.</p>
+                      <p>Përfshi fjalën <strong>python</strong> (me të vogla është mirë).</p>
+                    </div>
+                  </div>
+                  <p class="pl-feedback" id="fbTask1" role="status"></p>
+                </div>
+                <aside class="task__guide task__guide--coddy">
+                  <div class="task-coddy-badge" aria-hidden="true">
+                    <span class="task-coddy-badge__icon">🎓</span>
+                    <span class="task-coddy-badge__text">Coddy</span>
+                  </div>
+                  <h3>Task 1 — print</h3>
+                  <p>Një <code>print</code>. Në dalje duhet të duket fjala <strong>python</strong> (p.sh. <code>"I love python"</code>).</p>
+                  <div class="task-expected task-expected--screenshot task-expected--in-guide" aria-label="Shembull daljeje">
+                    <p class="task-expected__caption">Screenshot — si duhet të duket terminali (shembull)</p>
+                    <div class="task-expected__screenshot-frame">
+                      <div class="task-expected__card">
+                        <div class="task-expected__window">
+                          <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                          <span class="task-expected__win-title">Terminal</span>
+                        </div>
+                        <pre class="task-expected__sample"><span class="task-expected__dim">$ python task1_print.py</span>
+<span class="task-expected__out">I love python</span></pre>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="task task--split task--split--lesson1 task-panel" data-task="2" hidden>
+                <div class="task__work">
+                  <span class="task__label">Editor · si Visual Studio Code</span>
+                  <div class="pl-slide-codebox pl-slide-codebox--vscode task-editor-vscode" aria-label="Python editor">
+                    <div class="pl-vscode-frame">
+                      <div class="pl-vscode-titlebar">
+                        <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                        <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> task2_dy_print.py</span>
+                      </div>
+                      <div class="pl-vscode-editor pl-vscode-editor--codemirror">
+                        <div class="pl-codeeditor-host pl-codeeditor-host--in-vscode">
+                          <textarea class="js-cm" id="codeTask2" spellcheck="false"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-output">
+                    <div class="task-output__head">
+                      <span class="task-output__label">Terminal / console</span>
+                      <button type="button" class="pl-btn pl-btn--run" id="runTask2">Run</button>
+                    </div>
+                    <pre class="task-output__console" id="outTask2" aria-live="polite"></pre>
+                  </div>
+                  <div class="task__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask2">Hint</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask2">Check</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel2" hidden>
+                    <span class="task-hint-panel__tag">Hint</span>
+                    <div class="task-hint-panel__body" id="hintText2" tabindex="-1">
+                      <p>Dy rreshta <code>print</code>, si në slide me <strong>Hello</strong> dhe <strong>Coddy</strong>.</p>
+                    </div>
+                  </div>
+                  <p class="pl-feedback" id="fbTask2" role="status"></p>
+                </div>
+                <aside class="task__guide task__guide--coddy">
+                  <div class="task-coddy-badge" aria-hidden="true">
+                    <span class="task-coddy-badge__icon">🎓</span>
+                    <span class="task-coddy-badge__text">Coddy</span>
+                  </div>
+                  <h3>Task 2 — Dy print</h3>
+                  <p>Si shembulli në slides: një rresht <strong>Hello</strong>, rreshti tjetër <strong>Coddy</strong> (dy <code>print</code> të veçantë).</p>
+                  <div class="task-expected task-expected--screenshot task-expected--in-guide" aria-label="Shembull daljeje">
+                    <p class="task-expected__caption">Screenshot — dy rreshta në dalje</p>
+                    <div class="task-expected__screenshot-frame">
+                      <div class="task-expected__card">
+                        <div class="task-expected__window">
+                          <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                          <span class="task-expected__win-title">Terminal</span>
+                        </div>
+                        <pre class="task-expected__sample"><span class="task-expected__dim">$ python task2_dy_print.py</span>
+<span class="task-expected__out">Hello</span>
+<span class="task-expected__out">Coddy</span></pre>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="task task--split task--split--lesson1 task-panel" data-task="3" hidden>
+                <div class="task__work">
+                  <span class="task__label">Editor · si Visual Studio Code</span>
+                  <div class="pl-slide-codebox pl-slide-codebox--vscode task-editor-vscode" aria-label="Python editor">
+                    <div class="pl-vscode-frame">
+                      <div class="pl-vscode-titlebar">
+                        <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                        <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> task3_plus_text.py</span>
+                      </div>
+                      <div class="pl-vscode-editor pl-vscode-editor--codemirror">
+                        <div class="pl-codeeditor-host pl-codeeditor-host--in-vscode">
+                          <textarea class="js-cm" id="codeTask3" spellcheck="false"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-output">
+                    <div class="task-output__head">
+                      <span class="task-output__label">Terminal / console</span>
+                      <button type="button" class="pl-btn pl-btn--run" id="runTask3">Run</button>
+                    </div>
+                    <pre class="task-output__console" id="outTask3" aria-live="polite"></pre>
+                  </div>
+                  <div class="task__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask3">Hint</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask3">Check</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel3" hidden>
+                    <span class="task-hint-panel__tag">Hint</span>
+                    <div class="task-hint-panel__body" id="hintText3" tabindex="-1">
+                      <p>Përdor <code>+</code> midis dy stringjeve, si në slide <em>Learn Python</em>.</p>
+                      <p><code class="task-hint-panel__code-line">print("Learn " + "Python")</code></p>
+                    </div>
+                  </div>
+                  <p class="pl-feedback" id="fbTask3" role="status"></p>
+                </div>
+                <aside class="task__guide task__guide--coddy">
+                  <div class="task-coddy-badge" aria-hidden="true">
+                    <span class="task-coddy-badge__icon">🎓</span>
+                    <span class="task-coddy-badge__text">Coddy</span>
+                  </div>
+                  <h3>Task 3 — + me tekst</h3>
+                  <p>Një <code>print</code> që përdor <code>+</code> për të bashkuar dy stringje. Dalja duhet të përmbajë <strong>learn python</strong> (pa kërkuar madhësira e shkronjave).</p>
+                  <div class="task-expected task-expected--screenshot task-expected--in-guide" aria-label="Shembull daljeje">
+                    <p class="task-expected__caption">Screenshot — një rresht i bashkuar</p>
+                    <div class="task-expected__screenshot-frame">
+                      <div class="task-expected__card">
+                        <div class="task-expected__window">
+                          <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                          <span class="task-expected__win-title">Terminal</span>
+                        </div>
+                        <pre class="task-expected__sample"><span class="task-expected__dim">$ python task3_plus_text.py</span>
+<span class="task-expected__out">Learn Python</span></pre>
+                      </div>
+                    </div>
+                    <p class="task-expected__sub">Edhe <strong>learn python</strong> me shkronja të vogla kalon — kontrolli nuk kërkon madhësi shkronjash.</p>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="task task--split task--split--lesson1 task-panel" data-task="4" hidden>
+                <div class="task__work">
+                  <span class="task__label">Editor · si Visual Studio Code</span>
+                  <div class="pl-slide-codebox pl-slide-codebox--vscode task-editor-vscode" aria-label="Python editor">
+                    <div class="pl-vscode-frame">
+                      <div class="pl-vscode-titlebar">
+                        <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                        <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> task4_plus_num.py</span>
+                      </div>
+                      <div class="pl-vscode-editor pl-vscode-editor--codemirror">
+                        <div class="pl-codeeditor-host pl-codeeditor-host--in-vscode">
+                          <textarea class="js-cm" id="codeTask4" spellcheck="false"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-output">
+                    <div class="task-output__head">
+                      <span class="task-output__label">Terminal / console</span>
+                      <button type="button" class="pl-btn pl-btn--run" id="runTask4">Run</button>
+                    </div>
+                    <pre class="task-output__console" id="outTask4" aria-live="polite"></pre>
+                  </div>
+                  <div class="task__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask4">Hint</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask4">Check</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel4" hidden>
+                    <span class="task-hint-panel__tag">Hint</span>
+                    <div class="task-hint-panel__body" id="hintText4" tabindex="-1">
+                      <p>Si slide “+ me numra”: <code class="task-hint-panel__code-line">print(3 + 4)</code></p>
+                    </div>
+                  </div>
+                  <p class="pl-feedback" id="fbTask4" role="status"></p>
+                </div>
+                <aside class="task__guide task__guide--coddy">
+                  <div class="task-coddy-badge" aria-hidden="true">
+                    <span class="task-coddy-badge__icon">🎓</span>
+                    <span class="task-coddy-badge__text">Coddy</span>
+                  </div>
+                  <h3>Task 4 — + me numra</h3>
+                  <p>Një <code>print</code> që llogarit <strong>3 + 4</strong>. Në terminal duhet të duket vetëm <strong>7</strong>.</p>
+                  <div class="task-expected task-expected--screenshot task-expected--in-guide" aria-label="Shembull daljeje">
+                    <p class="task-expected__caption">Screenshot — vetëm numri 7</p>
+                    <div class="task-expected__screenshot-frame">
+                      <div class="task-expected__card">
+                        <div class="task-expected__window">
+                          <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                          <span class="task-expected__win-title">Terminal</span>
+                        </div>
+                        <pre class="task-expected__sample"><span class="task-expected__dim">$ python task4_plus_num.py</span>
+<span class="task-expected__out">7</span></pre>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="task task--split task--split--lesson1 task-panel" data-task="5" hidden>
+                <div class="task__work">
+                  <span class="task__label">Editor · si Visual Studio Code</span>
+                  <div class="pl-slide-codebox pl-slide-codebox--vscode task-editor-vscode" aria-label="Python editor">
+                    <div class="pl-vscode-frame">
+                      <div class="pl-vscode-titlebar">
+                        <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                        <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> task5_input.py</span>
+                      </div>
+                      <div class="pl-vscode-editor pl-vscode-editor--codemirror">
+                        <div class="pl-codeeditor-host pl-codeeditor-host--in-vscode">
+                          <textarea class="js-cm" id="codeTask5" spellcheck="false"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-output">
+                    <div class="task-output__head">
+                      <span class="task-output__label">Terminal / console</span>
+                      <button type="button" class="pl-btn pl-btn--run" id="runTask5">Run</button>
+                    </div>
+                    <pre class="task-output__console" id="outTask5" aria-live="polite"></pre>
+                  </div>
+                  <div class="task__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask5">Hint</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask5">Check</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel5" hidden>
+                    <span class="task-hint-panel__tag">Hint</span>
+                    <div class="task-hint-panel__body" id="hintText5" tabindex="-1">
+                      <p>Si slide me <code>input</code>: ruaj në variabël, pastaj <code>print</code> që e përmend emrin.</p>
+                      <p><strong>Check</strong> shkruan automatikisht <code>River</code>.</p>
+                    </div>
+                  </div>
+                  <p class="pl-feedback" id="fbTask5" role="status"></p>
+                </div>
+                <aside class="task__guide task__guide--coddy">
+                  <div class="task-coddy-badge" aria-hidden="true">
+                    <span class="task-coddy-badge__icon">🎓</span>
+                    <span class="task-coddy-badge__text">Coddy</span>
+                  </div>
+                  <h3>Task 5 — input</h3>
+                  <p>Përdor <code>input(...)</code> dhe një <code>print</code> që në dalje përfshin tekstin që dha përdoruesi. <strong>Check</strong> përdor emrin test <strong>River</strong>.</p>
+                  <div class="task-expected task-expected--screenshot task-expected--in-guide" aria-label="Shembull daljeje">
+                    <p class="task-expected__caption">Screenshot — me <strong>Check</strong> futet automatikisht <strong>River</strong></p>
+                    <div class="task-expected__screenshot-frame">
+                      <div class="task-expected__card">
+                        <div class="task-expected__window">
+                          <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                          <span class="task-expected__win-title">Terminal</span>
+                        </div>
+                        <pre class="task-expected__sample"><span class="task-expected__dim">$ python task5_input.py</span>
+<span class="task-expected__dim">Si quhesh? </span><span class="task-expected__out">River</span>
+<span class="task-expected__out">Pershendetje, River!</span></pre>
+                      </div>
+                    </div>
+                    <p class="task-expected__sub">Mjafton që në dalje të përfshihet fjala <strong>River</strong> — fraza mund të jetë edhe tjetër.</p>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="task task--split task--split--lesson1 task-panel" data-task="6" hidden>
+                <div class="task__work">
+                  <span class="task__label">Editor · si Visual Studio Code</span>
+                  <div class="pl-slide-codebox pl-slide-codebox--vscode task-editor-vscode" aria-label="Python editor">
+                    <div class="pl-vscode-frame">
+                      <div class="pl-vscode-titlebar">
+                        <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                        <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> task6_var_plus.py</span>
+                      </div>
+                      <div class="pl-vscode-editor pl-vscode-editor--codemirror">
+                        <div class="pl-codeeditor-host pl-codeeditor-host--in-vscode">
+                          <textarea class="js-cm" id="codeTask6" spellcheck="false"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-output">
+                    <div class="task-output__head">
+                      <span class="task-output__label">Terminal / console</span>
+                      <button type="button" class="pl-btn pl-btn--run" id="runTask6">Run</button>
+                    </div>
+                    <pre class="task-output__console" id="outTask6" aria-live="polite"></pre>
+                  </div>
+                  <div class="task__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask6">Hint</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask6">Check</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel6" hidden>
+                    <span class="task-hint-panel__tag">Hint</span>
+                    <div class="task-hint-panel__body" id="hintText6" tabindex="-1">
+                      <p><code>emri = "You"</code> pastaj <code>print("Hi " + emri + "!")</code></p>
+                    </div>
+                  </div>
+                  <p class="pl-feedback" id="fbTask6" role="status"></p>
+                </div>
+                <aside class="task__guide task__guide--coddy">
+                  <div class="task-coddy-badge" aria-hidden="true">
+                    <span class="task-coddy-badge__icon">🎓</span>
+                    <span class="task-coddy-badge__text">Coddy</span>
+                  </div>
+                  <h3>Task 6 — Variabël + tekst</h3>
+                  <p>Vendos <code>emri = "You"</code> (ose <code>name</code>) dhe një <code>print</code> me <code>+</code> që prodhon <strong>Hi You!</strong> në dalje.</p>
+                  <div class="task-expected task-expected--screenshot task-expected--in-guide" aria-label="Shembull daljeje">
+                    <p class="task-expected__caption">Screenshot — dalja e pritur</p>
+                    <div class="task-expected__screenshot-frame">
+                      <div class="task-expected__card">
+                        <div class="task-expected__window">
+                          <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                          <span class="task-expected__win-title">Terminal</span>
+                        </div>
+                        <pre class="task-expected__sample"><span class="task-expected__dim">$ python task6_var_plus.py</span>
+<span class="task-expected__out">Hi You!</span></pre>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+
+              <div class="task task--split task--split--lesson1 task-panel" data-task="7" hidden>
+                <div class="task__work">
+                  <span class="task__label">Editor · si Visual Studio Code</span>
+                  <div class="pl-slide-codebox pl-slide-codebox--vscode task-editor-vscode" aria-label="Python editor">
+                    <div class="pl-vscode-frame">
+                      <div class="pl-vscode-titlebar">
+                        <span class="pl-vscode-traffic" aria-hidden="true"></span>
+                        <span class="pl-vscode-tab"><span class="pl-vscode-tab-icon"></span> task7_input_plus.py</span>
+                      </div>
+                      <div class="pl-vscode-editor pl-vscode-editor--codemirror">
+                        <div class="pl-codeeditor-host pl-codeeditor-host--in-vscode">
+                          <textarea class="js-cm" id="codeTask7" spellcheck="false"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="task-output">
+                    <div class="task-output__head">
+                      <span class="task-output__label">Terminal / console</span>
+                      <button type="button" class="pl-btn pl-btn--run" id="runTask7">Run</button>
+                    </div>
+                    <pre class="task-output__console" id="outTask7" aria-live="polite"></pre>
+                  </div>
+                  <div class="task__actions">
+                    <button type="button" class="pl-btn pl-btn--hint" id="hintTask7">Hint</button>
+                    <button type="button" class="pl-btn pl-btn--check" id="checkTask7">Check</button>
+                  </div>
+                  <div class="task-hint-panel" id="hintPanel7" hidden>
+                    <span class="task-hint-panel__tag">Hint</span>
+                    <div class="task-hint-panel__body" id="hintText7" tabindex="-1">
+                      <p><code>qyteti = input("...")</code></p>
+                      <p><code class="task-hint-panel__code-line">print("I love " + qyteti + "!")</code></p>
+                      <p><strong>Check</strong> përgjigjet <code>Paris</code>.</p>
+                    </div>
+                  </div>
+                  <p class="pl-feedback" id="fbTask7" role="status"></p>
+                </div>
+                <aside class="task__guide task__guide--coddy">
+                  <div class="task-coddy-badge" aria-hidden="true">
+                    <span class="task-coddy-badge__icon">🎓</span>
+                    <span class="task-coddy-badge__text">Coddy</span>
+                  </div>
+                  <h3>Task 7 — input + +</h3>
+                  <p>Lexo një <strong>qytet</strong> me <code>input</code>, pastaj <code>print</code> me <code>+</code> që të thotë diçka si <strong>I love …!</strong>. <strong>Check</strong> përdor <strong>Paris</strong>.</p>
+                  <div class="task-expected task-expected--screenshot task-expected--in-guide" aria-label="Shembull daljeje">
+                    <p class="task-expected__caption">Screenshot — me <strong>Check</strong> përgjigjja është <strong>Paris</strong></p>
+                    <div class="task-expected__screenshot-frame">
+                      <div class="task-expected__card">
+                        <div class="task-expected__window">
+                          <span class="task-expected__dot"></span><span class="task-expected__dot"></span><span class="task-expected__dot"></span>
+                          <span class="task-expected__win-title">Terminal</span>
+                        </div>
+                        <pre class="task-expected__sample"><span class="task-expected__dim">$ python task7_input_plus.py</span>
+<span class="task-expected__dim">Qyteti yt? </span><span class="task-expected__out">Paris</span>
+<span class="task-expected__out">I love Paris!</span></pre>
+                      </div>
+                    </div>
+                    <p class="task-expected__sub">Duhet të përfshihen <strong>I love</strong> dhe <strong>Paris</strong> në dalje (si në shembull).</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+            <div class="pl-cta">
+              <p class="pl-cta__hint">Kur të kalosh 7 detyrat, provo të ndryshosh tekstet dhe vlerat — kështu forcon <code>print</code>, <code>+</code> dhe <code>input</code>.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+    <script src="./python-lesson-1.js"></script>
+    <script src="./python-lesson-upload.js"></script>
+  </body>
+</html>

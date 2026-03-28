@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 450" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="whyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="45%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#ede9fe"/>
+    </linearGradient>
+    <linearGradient id="whyOrb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f9cf5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="450" fill="url(#whyBg)"/>
+  <!-- Orbs -->
+  <ellipse cx="180" cy="380" rx="220" ry="140" fill="url(#whyOrb)"/>
+  <ellipse cx="1420" cy="80" rx="260" ry="160" fill="#4f46e5" fill-opacity="0.12"/>
+  <ellipse cx="920" cy="420" rx="300" ry="120" fill="#e11d48" fill-opacity="0.08"/>
+  <!-- Grid dots -->
+  <g fill="#0f172a" opacity="0.06">
+    <circle cx="100" cy="80" r="3"/><circle cx="140" cy="80" r="3"/><circle cx="180" cy="80" r="3"/>
+    <circle cx="100" cy="120" r="3"/><circle cx="140" cy="120" r="3"/><circle cx="180" cy="120" r="3"/>
+    <circle cx="1420" cy="320" r="3"/><circle cx="1460" cy="320" r="3"/><circle cx="1500" cy="320" r="3"/>
+  </g>
+  <!-- Code brackets decorative -->
+  <path d="M120 200l-32 25v40l32 25M1480 200l32 25v40l-32 25" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.18"/>
+  <!-- Hex chips -->
+  <g stroke="#14b8a6" stroke-width="2.5" opacity="0.35">
+    <path d="M520 95l18 10v20l-18 10-18-10v-20z" fill="#14b8a6" fill-opacity="0.15"/>
+    <path d="M1088 118l16 9v18l-16 9-16-9v-18z" fill="#eab308" fill-opacity="0.2" stroke="#ca8a04"/>
+  </g>
+  <!-- Triangles -->
+  <path d="M650 360l28-48 28 48z" fill="#4f9cf5" fill-opacity="0.22"/>
+  <path d="M1320 280l-24 42-24-42z" fill="#e11d48" fill-opacity="0.15"/>
+  <!-- Robot A (left) -->
+  <g transform="translate(240 120)">
+    <ellipse cx="52" cy="248" rx="48" ry="10" fill="#0f172a" opacity="0.08"/>
+    <rect x="22" y="0" width="60" height="52" rx="14" fill="#4f9cf5"/>
+    <circle cx="52" cy="-8" r="6" fill="#eab308"/>
+    <line x1="52" y1="-8" x2="52" y2="-28" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="52" cy="-32" r="5" fill="#e11d48"/>
+    <rect x="28" y="18" width="48" height="8" rx="2" fill="#0f172a" fill-opacity="0.2"/>
+    <circle cx="40" cy="34" r="5" fill="#fff"/>
+    <circle cx="64" cy="34" r="5" fill="#fff"/>
+    <circle cx="41" cy="35" r="2" fill="#0f172a"/>
+    <circle cx="65" cy="35" r="2" fill="#0f172a"/>
+    <rect x="32" y="58" width="40" height="72" rx="12" fill="#2563eb"/>
+    <rect x="12" y="78" width="22" height="48" rx="10" fill="#4f9cf5" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="70" y="78" width="22" height="48" rx="10" fill="#4f9cf5" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="38" y="134" width="14" height="36" rx="6" fill="#1e40af"/>
+    <rect x="52" y="134" width="14" height="36" rx="6" fill="#1e40af"/>
+    <rect x="40" y="100" width="24" height="18" rx="3" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+  </g>
+  <!-- Robot B (center, taller) -->
+  <g transform="translate(700 88)">
+    <ellipse cx="55" cy="290" rx="56" ry="11" fill="#0f172a" opacity="0.08"/>
+    <rect x="18" y="8" width="74" height="62" rx="16" fill="#14b8a6"/>
+    <rect x="30" y="28" width="50" height="10" rx="2" fill="#0f172a" fill-opacity="0.15"/>
+    <circle cx="38" cy="48" r="6" fill="#fff"/>
+    <circle cx="72" cy="48" r="6" fill="#fff"/>
+    <circle cx="39" cy="49" r="2.5" fill="#0f172a"/>
+    <circle cx="73" cy="49" r="2.5" fill="#0f172a"/>
+    <path d="M82 52c18-8 32 4 28 22" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.35"/>
+    <rect x="32" y="76" width="46" height="88" rx="14" fill="#0d9488"/>
+    <rect x="4" y="96" width="26" height="56" rx="12" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+    <rect x="80" y="96" width="26" height="56" rx="12" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+    <rect x="38" y="168" width="16" height="42" rx="7" fill="#115e59"/>
+    <rect x="56" y="168" width="16" height="42" rx="7" fill="#115e59"/>
+    <rect x="36" y="112" width="38" height="26" rx="4" fill="#5eead4" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="55" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="800" fill="#134e4a">&lt;/&gt;</text>
+  </g>
+  <!-- Robot C (right, compact) -->
+  <g transform="translate(1180 145)">
+    <ellipse cx="48" cy="218" rx="44" ry="9" fill="#0f172a" opacity="0.08"/>
+    <rect x="14" y="0" width="68" height="48" rx="24" fill="#4f46e5"/>
+    <rect x="26" y="14" width="44" height="6" rx="2" fill="#fff" fill-opacity="0.25"/>
+    <circle cx="34" cy="32" r="5" fill="#eab308"/>
+    <circle cx="62" cy="32" r="5" fill="#eab308"/>
+    <circle cx="34" cy="32" r="2" fill="#422006"/>
+    <circle cx="62" cy="32" r="2" fill="#422006"/>
+    <rect x="24" y="54" width="48" height="62" rx="12" fill="#6366f1"/>
+    <rect x="4" y="68" width="20" height="40" rx="9" fill="#818cf8" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="72" y="68" width="20" height="40" rx="9" fill="#818cf8" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="32" y="120" width="12" height="28" rx="5" fill="#3730a3"/>
+    <rect x="52" y="120" width="12" height="28" rx="5" fill="#3730a3"/>
+  </g>
+  <!-- Floating blocks -->
+  <g opacity="0.9">
+    <rect x="440" y="280" width="56" height="56" rx="12" fill="#eab308" fill-opacity="0.85"/>
+    <path d="M456 308h24M468 296v24" stroke="#422006" stroke-width="3" stroke-linecap="round" opacity="0.4"/>
+    <rect x="980" y="72" width="48" height="48" rx="10" fill="#e11d48" fill-opacity="0.75"/>
+    <circle cx="1004" cy="96" r="10" fill="#fff" fill-opacity="0.9"/>
+  </g>
+  <!-- Sparkles -->
+  <g fill="#eab308" opacity="0.7">
+    <path d="M380 340l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+    <path d="M1240 200l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+</svg>
