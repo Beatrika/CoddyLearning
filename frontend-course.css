@@ -310,7 +310,7 @@
   }
 
   .fe-header.is-fe-nav-open .fe-nav {
-    max-height: 320px;
+    max-height: 440px;
     opacity: 1;
     visibility: visible;
     padding: 10px 0 4px;

@@ -48,7 +48,7 @@
       setHeaderNavOpen(!siteHeader.classList.contains("is-nav-open"));
     });
 
-    primaryNav.querySelectorAll('a[href^="#"]').forEach((a) => {
+    primaryNav.querySelectorAll("a").forEach((a) => {
       a.addEventListener("click", () => setHeaderNavOpen(false));
     });
 
